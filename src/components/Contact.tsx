@@ -81,7 +81,7 @@ export default function Contact() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-lavender px-5 py-3 text-[0.8rem] font-semibold text-[#211C24] transition hover:-translate-y-0.5 hover:bg-terracotta"
+                className="inline-flex items-center gap-2 rounded-full bg-lavender px-5 py-3 text-[0.8rem] font-semibold text-[#111111] transition hover:-translate-y-0.5 hover:bg-terracotta"
               >
                 <Mail size={15} /> Email me
               </a>
@@ -118,7 +118,7 @@ export default function Contact() {
                     rel={href.startsWith("http") ? "noreferrer" : undefined}
                     className="group flex items-center gap-4 px-4 py-4 transition hover:bg-ink/[0.03]"
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lavender/10 text-lavender transition group-hover:bg-lavender group-hover:text-[#211C24]">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lavender/10 text-lavender transition group-hover:bg-lavender group-hover:text-[#111111]">
                       <Icon size={15} />
                     </span>
                     <span className="min-w-0">
@@ -150,7 +150,7 @@ export default function Contact() {
             </a>
 
             <p className="text-[0.66rem] uppercase tracking-[0.14em] text-cream/35">
-              AI/ML engineer · RAG · computer vision · Bengaluru
+              AI/ML engineer · LLM & GenAI · Bengaluru
             </p>
 
             <a

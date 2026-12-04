@@ -3,31 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --paper: 245 239 229;
-  --paper-soft: 237 228 214;
-  --surface: 251 247 240;
-  --ink: 33 27 36;
-  --ink-soft: 101 90 97;
-  --line: 214 202 186;
-  --lavender: 160 120 217;
-  --terracotta: 215 124 87;
-  --teal: 120 201 196;
-  --charcoal: 33 28 36;
-  --cream: 245 239 229;
+  --paper: 242 240 237;
+  --paper-soft: 231 228 223;
+  --surface: 251 250 248;
+  --ink: 17 17 17;
+  --ink-soft: 95 91 86;
+  --line: 212 208 202;
+  --lavender: 228 88 11;
+  --terracotta: 181 61 8;
+  --teal: 107 114 128;
+  --charcoal: 17 17 17;
+  --cream: 242 240 237;
 }
 
 .dark {
-  --paper: 24 21 27;
-  --paper-soft: 31 26 35;
-  --surface: 39 33 44;
-  --ink: 245 239 229;
-  --ink-soft: 187 175 169;
-  --line: 70 60 73;
-  --lavender: 190 157 235;
-  --terracotta: 230 148 112;
-  --teal: 141 216 209;
-  --charcoal: 18 15 20;
-  --cream: 245 239 229;
+  --paper: 11 11 11;
+  --paper-soft: 23 23 23;
+  --surface: 31 31 31;
+  --ink: 242 240 237;
+  --ink-soft: 181 178 173;
+  --line: 58 58 58;
+  --lavender: 255 122 47;
+  --terracotta: 255 143 77;
+  --teal: 163 163 163;
+  --charcoal: 5 5 5;
+  --cream: 242 240 237;
 }
 
 @layer base {
@@ -112,12 +112,12 @@
   }
 
   .band-dark {
-    background: #211c24;
-    color: #f5efe5;
+    background: #111111;
+    color: #f2f0ed;
   }
 
   .dark .band-dark {
-    background: #120f16;
+    background: #0A0A0A;
   }
 
   .hand {
@@ -203,7 +203,7 @@
   }
 
   .starfield-light {
-    --star: 112 73 159;
+    --star: 80 80 80;
   }
 
   .starfield-dark {

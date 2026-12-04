@@ -5,7 +5,7 @@ function CoverArt({ variant }: { variant: number }) {
     case 0:
       return (
         <g>
-          <g stroke="#211C24" strokeOpacity="0.1">
+          <g stroke="#111111" strokeOpacity="0.1">
             {[80, 130, 180, 230, 280].map((y) => (
               <line key={y} x1="40" y1={y} x2="560" y2={y} />
             ))}
@@ -18,18 +18,18 @@ function CoverArt({ variant }: { variant: number }) {
               width="22"
               height={height}
               rx="6"
-              fill="#A078D9"
+              fill="#E4580B"
               fillOpacity={0.18 + index * 0.035}
             />
           ))}
           <path
             d="M60 238C130 214 172 248 236 190s105-42 158-72 104-32 146-52"
-            stroke="#D77C57"
+            stroke="#B53D08"
             strokeWidth="2.4"
             strokeLinecap="round"
           />
-          <circle cx="540" cy="66" r="6" fill="#78C9C4" />
-          <circle cx="540" cy="66" r="16" stroke="#78C9C4" strokeOpacity="0.35" />
+          <circle cx="540" cy="66" r="6" fill="#6B7280" />
+          <circle cx="540" cy="66" r="16" stroke="#6B7280" strokeOpacity="0.35" />
         </g>
       );
     case 1:
@@ -40,9 +40,9 @@ function CoverArt({ variant }: { variant: number }) {
               width="176"
               height="236"
               rx="10"
-              fill="#F5EFE5"
+              fill="#F2F0ED"
               fillOpacity="0.55"
-              stroke="#211C24"
+              stroke="#111111"
               strokeOpacity="0.2"
             />
             {[0, 1, 2, 3, 4, 5].map((line) => (
@@ -53,13 +53,13 @@ function CoverArt({ variant }: { variant: number }) {
                 width={line % 3 === 1 ? 88 : 128}
                 height="4"
                 rx="2"
-                fill="#211C24"
+                fill="#111111"
                 fillOpacity="0.16"
               />
             ))}
-            <rect x="18" y="160" width="140" height="2.5" fill="#78C9C4" />
+            <rect x="18" y="160" width="140" height="2.5" fill="#6B7280" />
           </g>
-          <g stroke="#211C24" strokeOpacity="0.3">
+          <g stroke="#111111" strokeOpacity="0.3">
             <path d="M412 90v120M380 210h64M412 112l-28 30M412 112l28 30" />
             <path d="M383 142a7 7 0 0 0 14 0M429 142a7 7 0 0 0 14 0" />
           </g>
@@ -73,7 +73,7 @@ function CoverArt({ variant }: { variant: number }) {
                 width="4"
                 height={height}
                 rx="2"
-                fill="#A078D9"
+                fill="#E4580B"
                 fillOpacity="0.45"
               />
             );
@@ -85,7 +85,7 @@ function CoverArt({ variant }: { variant: number }) {
         <g>
           <path
             d="M232 280V128a68 68 0 0 1 136 0v152"
-            stroke="#211C24"
+            stroke="#111111"
             strokeOpacity="0.22"
             strokeWidth="2"
           />
@@ -95,17 +95,17 @@ function CoverArt({ variant }: { variant: number }) {
             width="60"
             height="42"
             rx="5"
-            stroke="#A078D9"
+            stroke="#E4580B"
             strokeWidth="2"
-            fill="#A078D9"
+            fill="#E4580B"
             fillOpacity="0.1"
           />
-          <path d="M300 188v28" stroke="#211C24" strokeOpacity="0.3" />
+          <path d="M300 188v28" stroke="#111111" strokeOpacity="0.3" />
           {[0, 1, 2].map((index) => (
             <path
               key={index}
               d={`M${300 - 40 - index * 18} 240a${40 + index * 18} ${40 + index * 18} 0 0 1 ${(40 + index * 18) * 2} 0`}
-              stroke="#78C9C4"
+              stroke="#6B7280"
               strokeOpacity={0.45 - index * 0.1}
               strokeDasharray="3 8"
             />
@@ -120,12 +120,12 @@ function CoverArt({ variant }: { variant: number }) {
                 width="3"
                 height={height}
                 rx="1.5"
-                fill="#D77C57"
+                fill="#B53D08"
                 fillOpacity="0.55"
               />
             );
           })}
-          <circle cx="470" cy="80" r="5" fill="#78C9C4" />
+          <circle cx="470" cy="80" r="5" fill="#6B7280" />
         </g>
       );
     case 3: {
@@ -148,7 +148,7 @@ function CoverArt({ variant }: { variant: number }) {
               y1={nodes[from][1]}
               x2={nodes[to][0]}
               y2={nodes[to][1]}
-              stroke="#211C24"
+              stroke="#111111"
               strokeOpacity="0.18"
             />
           ))}
@@ -158,12 +158,12 @@ function CoverArt({ variant }: { variant: number }) {
               cx={x}
               cy={y}
               r={index === 6 ? 7 : 3.5}
-              fill={index === 6 ? "#D77C57" : "#A078D9"}
+              fill={index === 6 ? "#B53D08" : "#E4580B"}
               fillOpacity={index === 6 ? 1 : 0.65}
             />
           ))}
-          <circle cx="470" cy="104" r="22" stroke="#D77C57" strokeOpacity="0.45" strokeDasharray="3 5" />
-          <circle cx="470" cy="104" r="38" stroke="#D77C57" strokeOpacity="0.16" />
+          <circle cx="470" cy="104" r="22" stroke="#B53D08" strokeOpacity="0.45" strokeDasharray="3 5" />
+          <circle cx="470" cy="104" r="38" stroke="#B53D08" strokeOpacity="0.16" />
         </g>
       );
     }
@@ -184,8 +184,8 @@ function CoverArt({ variant }: { variant: number }) {
 
       return (
         <g>
-          <circle cx="300" cy="170" r="150" stroke="#211C24" strokeOpacity="0.1" />
-          <circle cx="300" cy="170" r="112" stroke="#78C9C4" strokeOpacity="0.22" strokeDasharray="3 8" />
+          <circle cx="300" cy="170" r="150" stroke="#111111" strokeOpacity="0.1" />
+          <circle cx="300" cy="170" r="112" stroke="#6B7280" strokeOpacity="0.22" strokeDasharray="3 8" />
           {bones.map(([from, to]) => (
             <line
               key={`${from}-${to}`}
@@ -193,7 +193,7 @@ function CoverArt({ variant }: { variant: number }) {
               y1={joints[from][1]}
               x2={joints[to][0]}
               y2={joints[to][1]}
-              stroke="#211C24"
+              stroke="#111111"
               strokeOpacity="0.35"
               strokeWidth="2"
             />
@@ -204,19 +204,19 @@ function CoverArt({ variant }: { variant: number }) {
               cx={x}
               cy={y}
               r={joint === "head" ? 10 : 4.5}
-              fill={joint === "head" ? "#A078D9" : "#D77C57"}
+              fill={joint === "head" ? "#E4580B" : "#B53D08"}
               fillOpacity={joint === "head" ? 0.55 : 0.9}
             />
           ))}
-          <path d="M268 228a32 32 0 0 1 64 0" stroke="#78C9C4" strokeOpacity="0.55" strokeDasharray="3 4" />
-          <path d="M348 286c38-12 70-34 94-66" stroke="#78C9C4" strokeOpacity="0.3" strokeDasharray="3 7" />
+          <path d="M268 228a32 32 0 0 1 64 0" stroke="#6B7280" strokeOpacity="0.55" strokeDasharray="3 4" />
+          <path d="M348 286c38-12 70-34 94-66" stroke="#6B7280" strokeOpacity="0.3" strokeDasharray="3 7" />
         </g>
       );
     }
     case 5:
       return (
         <g>
-          <g stroke="#211C24" strokeOpacity="0.15">
+          <g stroke="#111111" strokeOpacity="0.15">
             {[60, 92, 124, 156, 188, 220, 252].map((y) => (
               <line key={y} x1="50" y1={y} x2="550" y2={y} />
             ))}
@@ -224,30 +224,30 @@ function CoverArt({ variant }: { variant: number }) {
               <line key={x} x1={x} y1="40" x2={x} y2="300" />
             ))}
           </g>
-          <g stroke="#D77C57" fill="none">
+          <g stroke="#B53D08" fill="none">
             <ellipse cx="300" cy="170" rx="92" ry="56" strokeOpacity="0.55" />
             <ellipse cx="308" cy="166" rx="138" ry="86" strokeOpacity="0.3" />
             <ellipse cx="316" cy="172" rx="188" ry="118" strokeOpacity="0.16" />
           </g>
           <path
             d="M180 140c28-16 44 22 76 6s40-30 74-18 40 28 72 12"
-            stroke="#A078D9"
+            stroke="#E4580B"
             strokeOpacity="0.5"
             strokeWidth="2"
           />
-          <g stroke="#78C9C4" strokeOpacity="0.7">
+          <g stroke="#6B7280" strokeOpacity="0.7">
             <path d="M160 108H126V74M440 108h34V74M160 232h-34v34M440 232h34v34" />
           </g>
-          <circle cx="300" cy="170" r="5" fill="#78C9C4" />
+          <circle cx="300" cy="170" r="5" fill="#6B7280" />
         </g>
       );
     default:
       return (
         <g>
-          <circle cx="190" cy="150" r="80" fill="#A078D9" fillOpacity="0.16" />
-          <circle cx="390" cy="200" r="110" fill="#D77C57" fillOpacity="0.12" />
-          <path d="M80 260 300 70l220 190" stroke="#211C24" strokeOpacity="0.25" strokeWidth="2" />
-          <circle cx="300" cy="70" r="7" fill="#78C9C4" />
+          <circle cx="190" cy="150" r="80" fill="#E4580B" fillOpacity="0.16" />
+          <circle cx="390" cy="200" r="110" fill="#B53D08" fillOpacity="0.12" />
+          <path d="M80 260 300 70l220 190" stroke="#111111" strokeOpacity="0.25" strokeWidth="2" />
+          <circle cx="300" cy="70" r="7" fill="#6B7280" />
         </g>
       );
   }
@@ -257,7 +257,7 @@ export default function ProjectCover({ project }: { project: Project }) {
   const variant = (Number(project.number) - 1) % 6;
 
   return (
-    <div className="relative h-[230px] overflow-hidden rounded-t-[22px] bg-[#EDE4D6]">
+    <div className="relative h-[230px] overflow-hidden rounded-t-[22px] bg-[#E5E2DD]">
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-60 [background-image:radial-gradient(rgb(var(--ink)/0.14)_0.6px,transparent_0.6px)] [background-size:18px_18px]"
@@ -273,11 +273,11 @@ export default function ProjectCover({ project }: { project: Project }) {
       </svg>
       <span
         aria-hidden="true"
-        className="absolute right-5 top-4 font-serif text-[3.6rem] leading-none text-[#211C24]/[0.08]"
+        className="absolute right-5 top-4 font-serif text-[3.6rem] leading-none text-[#111111]/[0.08]"
       >
         {project.number}
       </span>
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F5EFE5]/80 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F2F0ED]/80 to-transparent" />
     </div>
   );
 }

@@ -7,7 +7,7 @@ import StarField from "./StarField";
 const accentStyles = {
   lavender: "bg-lavender text-white",
   terracotta: "bg-terracotta text-white",
-  teal: "bg-teal text-[#211C24]",
+  teal: "bg-teal text-[#111111]",
 } as const;
 
 export default function Journey() {

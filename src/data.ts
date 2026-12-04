@@ -95,7 +95,7 @@ export const NAV_LINKS = [
 export const STATS = [
   { value: "16", label: "public repositories" },
   { value: "11", label: "projects in the log" },
-  { value: "07", label: "certifications" },
+  { value: "08", label: "certifications" },
   { value: "8.7", label: "CGPA / 10" },
 ];
 
@@ -154,6 +154,14 @@ export const TECH_LABELS: Record<string, string> = {
   html5: "HTML5",
   css: "CSS3",
   pytest: "pytest",
+  aws: "AWS",
+  langsmith: "LangSmith",
+  timescaledb: "TimescaleDB",
+  whisper: "Whisper",
+  githubactions: "GitHub Actions",
+  mlflow: "MLflow",
+  prefect: "Prefect",
+  pydantic: "Pydantic",
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -201,6 +209,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "huggingface",
       "gradio",
       "ollama",
+      "langsmith",
+      "whisper",
     ],
     projects: ["ledgermind", "nyaya-v2", "presentiq", "intentflow"],
     accent: "teal",
@@ -220,23 +230,29 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "nextdotjs",
       "tailwindcss",
       "vite",
+      "pydantic",
     ],
     projects: ["ledgermind", "presentiq", "intentflow", "eventhub"],
     accent: "lavender",
   },
   {
     id: "data-infrastructure",
-    title: "Data & infrastructure",
+    title: "Data & MLOps",
     kicker: "Boring where it counts",
     description:
-      "Storage, streams, containers, and traces. The unglamorous layer that decides whether a demo becomes a system.",
+      "Storage, streams, containers, and traces — plus the cloud and MLOps layer that decides whether a demo becomes a system.",
     items: [
       "postgresql",
       "mysql",
       "mongodb",
       "redis",
       "apachekafka",
+      "timescaledb",
       "docker",
+      "aws",
+      "githubactions",
+      "mlflow",
+      "prefect",
       "supabase",
       "git",
     ],
@@ -269,6 +285,8 @@ export const PROJECTS: Project[] = [
       "postgresql",
       "docker",
       "openai",
+      "aws",
+      "langsmith",
     ],
     metric: "Every answer cited",
     glyph: "sparkles",
@@ -294,6 +312,7 @@ export const PROJECTS: Project[] = [
         "Dockerised the stack and added LangSmith traces.",
       ],
       results: [
+        "93.3% faithfulness on a 30-question LangSmith evaluation.",
         "Every answer is source-backed.",
         "Pluggable OpenAI, Anthropic, and Groq providers behind one interface.",
         "Read-only SQL can be inspected before it ever runs.",
@@ -340,6 +359,7 @@ export const PROJECTS: Project[] = [
         "Shaped a mobile-first interface for first-time users.",
       ],
       results: [
+        "100% classification accuracy across five legal document types.",
         "Four Indian languages supported.",
         "Zero inference cost with local models.",
         "One upload produces summary, deadlines, context, and audio.",
@@ -423,9 +443,10 @@ export const PROJECTS: Project[] = [
       "redis",
       "fastapi",
       "postgresql",
+      "timescaledb",
       "react",
     ],
-    metric: "89% precision @ top-1%",
+    metric: "87.3% precision @ top-1%",
     glyph: "shield",
     featured: true,
     caseStudy: {
@@ -449,7 +470,7 @@ export const PROJECTS: Project[] = [
         "Connected the streaming dashboard.",
       ],
       results: [
-        "89% precision at top-1%.",
+        "87.3% precision at top-1% on 18,600+ sessions.",
         "Six attack classes classified.",
         "Explainable alerts instead of black-box scores.",
       ],
@@ -659,6 +680,11 @@ export const PROJECTS: Project[] = [
 
 export const CERTS = [
   {
+    title: "Agentic AI Certified Foundations Associate",
+    issuer: "Oracle",
+    date: "OCT 2026",
+  },
+  {
     title: "Data Labeling Job Simulation",
     issuer: "Forage",
     date: "JUL 2026",
@@ -719,6 +745,14 @@ export const MILESTONES: Milestone[] = [
     body: "Expected graduation with a CGPA of 8.7/10. Looking for a 2027 new-grad AI/ML role where I can own a system from the model to the interface.",
     tags: ["8.7 CGPA", "new-grad", "AI/ML"],
     accent: "lavender",
+  },
+  {
+    year: "2026",
+    title: "Python developer at Mymegaminds",
+    org: "Mymegaminds · Remote · May–Jun 2026",
+    body: "Built Flask REST API endpoints for a platform serving 2,000+ monthly users, cut MySQL query time by 25%, automated weekly reporting, and wrote 15+ pytest tests.",
+    tags: ["Flask", "MySQL", "pytest"],
+    accent: "teal",
   },
   {
     year: "2026",

@@ -98,7 +98,7 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
               href={PROFILE.resume}
               target="_blank"
               rel="noreferrer"
-              className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.72rem] font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-lavender hover:text-[#211C24] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.72rem] font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-lavender hover:text-[#111111] sm:inline-flex"
             >
               Résumé <ArrowUpRight size={13} aria-hidden="true" />
             </a>

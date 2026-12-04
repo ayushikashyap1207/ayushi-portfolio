@@ -53,9 +53,9 @@ export default function Hero() {
               <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink-soft sm:text-[0.7rem] sm:tracking-[0.2em]">
                 <span>AI/ML engineer</span>
                 <span className="hidden h-1 w-1 rounded-full bg-terracotta sm:block" />
-                <span>RAG systems</span>
+                <span>LLM &amp; GenAI</span>
                 <span className="hidden h-1 w-1 rounded-full bg-teal sm:block" />
-                <span>computer vision</span>
+                <span>Python developer</span>
               </div>
 
               <p className="mt-6 max-w-xl text-[1.02rem] leading-[1.8] text-ink-soft sm:text-[1.08rem]">
@@ -65,7 +65,7 @@ export default function Hero() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#work"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[0.8rem] font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-lavender hover:text-[#211C24]"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[0.8rem] font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-lavender hover:text-[#111111]"
                 >
                   See selected work <ArrowDown size={15} aria-hidden="true" />
                 </a>
@@ -100,7 +100,7 @@ export default function Hero() {
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel={href.startsWith("http") ? "noreferrer" : undefined}
                       aria-label={label}
-                      className="grid h-9 w-9 place-items-center rounded-full border border-line/70 text-ink-soft transition hover:border-lavender hover:bg-lavender hover:text-[#211C24]"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-line/70 text-ink-soft transition hover:border-lavender hover:bg-lavender hover:text-[#111111]"
                     >
                       <Icon size={15} />
                     </a>
@@ -133,7 +133,7 @@ export default function Hero() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#D77C57]/20 via-transparent to-[#A078D9]/20 mix-blend-multiply"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#B53D08]/20 via-transparent to-[#E4580B]/20 mix-blend-multiply"
                   />
                 </div>
 

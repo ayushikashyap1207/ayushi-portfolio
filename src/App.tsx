@@ -31,7 +31,7 @@ export default function App() {
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", theme === "dark" ? "#18151B" : "#F5EFE5");
+      meta.setAttribute("content", theme === "dark" ? "#0B0B0B" : "#F2F0ED");
     }
   }, [theme]);
 
@@ -51,7 +51,7 @@ export default function App() {
     <>
       <a
         href="#main"
-        className="fixed left-4 top-[-100px] z-[200] rounded-lg bg-lavender px-4 py-2 text-sm font-semibold text-[#211C24] transition focus:top-4"
+        className="fixed left-4 top-[-100px] z-[200] rounded-lg bg-lavender px-4 py-2 text-sm font-semibold text-[#111111] transition focus:top-4"
       >
         Skip to content
       </a>

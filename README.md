@@ -1,6 +1,6 @@
 # Ayushi Kashyap — Portfolio
 
-An editorial AI engineering portfolio: warm parchment, serif display type, hand-written annotations, and a dark charcoal counterpoint. Built as a single-page React + TypeScript app with real project, education, and certification data.
+An editorial AI engineering portfolio: a light grey canvas, black type, orange accents, and a dark counterpoint. Built as a single-page React + TypeScript app with real project, education, and certification data.
 
 ## Stack
 
@@ -68,17 +68,17 @@ ayushi-portfolio/
 
 ## Theme
 
-Light mode is a warm parchment canvas with ink text:
+Light mode is a soft grey canvas with black type and orange accents:
 
 ```css
---paper: #F5EFE5;
---ink: #211C24;
---lavender: #A078D9;
---terracotta: #D77C57;
---teal: #78C9C4;
+--paper: #F2F0ED;
+--ink: #111111;
+--lavender: #E4580B;
+--terracotta: #B53D08;
+--teal: #6B7280;
 ```
 
-The theme toggle switches to a dark charcoal palette and persists in `localStorage` under `ayushi-theme`. A theme-aware starfield runs through every section, with brighter stars on the dark bands and soft lavender specks on parchment. System reduced-motion preferences are respected throughout.
+The theme toggle switches to a black palette and persists in `localStorage` under `ayushi-theme`. A theme-aware starfield runs through every section, with brighter stars on the dark bands and soft grey/orange specks on the light sections. System reduced-motion preferences are respected throughout.
 
 ## Projects shown
 
@@ -88,6 +88,7 @@ Each card opens a case study with the problem, approach, architecture, contribut
 
 ## Certifications
 
+- Agentic AI Certified Foundations Associate — Oracle, Oct 2026
 - Data Labeling Job Simulation — Forage, Jul 2026
 - Introduction to Internet of Things — NPTEL, May 2026
 - Computer Vision — Vityarthi, Mar 2026
@@ -99,8 +100,8 @@ Each card opens a case study with the problem, approach, architecture, contribut
 ## Assets
 
 - **Portrait:** `public/ayushi-portrait.jpg`, warm-toned in CSS.
-- **Résumé:** `public/Ayushi-Kashyap-Resume.pdf`; linked from the nav, hero, and contact.
-- **Social card:** `public/og.png`, regenerated for the parchment design.
+- **Résumé:** `public/Ayushi-Kashyap-Resume.pdf` — updated November 2026; linked from the nav, hero, and contact.
+- **Social card:** `public/og.png`, regenerated for the grey-and-orange design.
 - **Favicon:** `public/favicon.svg`.
 
 ## Build and deploy

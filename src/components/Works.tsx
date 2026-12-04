@@ -45,30 +45,30 @@ export default function Works({ onOpenProject }: WorksProps) {
               <button
                 type="button"
                 onClick={() => onOpenProject(project)}
-                className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-[#211C24]/10 bg-[#F5EFE5] text-left text-[#211C24] shadow-paper transition duration-300 hover:-translate-y-1 hover:shadow-lift"
+                className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-[#111111]/10 bg-[#F2F0ED] text-left text-[#111111] shadow-paper transition duration-300 hover:-translate-y-1 hover:shadow-lift"
                 aria-label={`Read the ${project.title} case study`}
               >
                 <ProjectCover project={project} />
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#211C24]/50">
+                  <div className="flex flex-wrap items-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#111111]/50">
                     <span>{project.year}</span>
-                    <span className="h-1 w-1 rounded-full bg-[#D77C57]" />
+                    <span className="h-1 w-1 rounded-full bg-[#B53D08]" />
                     <span>{project.kicker}</span>
                   </div>
 
-                  <h3 className="mt-3 font-serif text-[1.9rem] leading-[1.02] text-[#211C24] sm:text-[2.15rem]">
+                  <h3 className="mt-3 font-serif text-[1.9rem] leading-[1.02] text-[#111111] sm:text-[2.15rem]">
                     {project.title}
                   </h3>
-                  <p className="mt-3 line-clamp-2 max-w-[46ch] text-[0.84rem] leading-[1.65] text-[#211C24]/65">
+                  <p className="mt-3 line-clamp-2 max-w-[46ch] text-[0.84rem] leading-[1.65] text-[#111111]/65">
                     {project.description}
                   </p>
 
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                    <span className="rounded-full bg-[#78C9C4]/25 px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#211C24]">
+                    <span className="rounded-full bg-[#6B7280]/25 px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#111111]">
                       {project.metric}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#211C24]/65 transition group-hover:text-[#A078D9]">
+                    <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#111111]/65 transition group-hover:text-[#E4580B]">
                       Read case study
                       <ArrowUpRight
                         size={14}

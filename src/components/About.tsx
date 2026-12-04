@@ -12,9 +12,10 @@ import SectionHeading from "./SectionHeading";
 import StarField from "./StarField";
 
 const achievements = [
+  "93.3% faithfulness on the LedgerMind LLM evaluation",
+  "87.3% precision at top-1% on anomaly detection",
+  "100% classification accuracy on Nyaya Mitra",
   "5 stars on GitHub for NYAYA-MITRA",
-  "90%+ accuracy on the crop recommender",
-  "89% precision at top-1% on anomaly detection",
 ];
 
 export default function About() {
