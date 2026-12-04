@@ -1,6 +1,13 @@
 # Ayushi Kashyap — Portfolio
 
-A React + Vite portfolio for an AI/ML engineer. Editorial type, a midnight / moonlit / iris / glacier palette, a credentials section sourced from LinkedIn, and a project showcase sourced from GitHub.
+An editorial AI engineering portfolio: warm parchment, serif display type, hand-written annotations, and a dark charcoal counterpoint. Built as a single-page React + TypeScript app with real project, education, and certification data.
+
+## Stack
+
+- React 18 + TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
 
 ## Run it locally
 
@@ -11,55 +18,75 @@ npm run dev
 
 Open the URL Vite prints (usually `http://localhost:5173`). Node.js 18+ is required.
 
-## Project structure
+```bash
+npm run typecheck   # TypeScript
+npm run build       # typecheck + production build
+npm run preview     # preview the production build
+```
+
+## Structure
 
 ```
 ayushi-portfolio/
-├── index.html                 entry HTML, fonts, SEO + social meta, JSON-LD
+├── index.html                    fonts, SEO, social meta, JSON-LD
 ├── public/
 │   ├── Ayushi-Kashyap-Resume.pdf
-│   ├── ayushi-portrait.jpg    hero portrait (GitHub avatar)
+│   ├── ayushi-portrait.jpg       hero portrait
 │   ├── favicon.svg
-│   ├── og.png                 1200×630 social-share card
+│   ├── og.png                    1200×630 social card
 │   ├── robots.txt
 │   └── sitemap.xml
 └── src/
-    ├── main.jsx               mounts the app and loads the stylesheet
-    ├── Portfolio.jsx          page layout, sections, interactions
-    ├── data.js                profile, links, skills, projects, certifications
-    ├── techIcons.jsx          Simple Icons mapping + logo fallbacks
-    └── styles.css             theme tokens, layout, responsive rules
+    ├── App.tsx                   page composition, theme, project modal state
+    ├── data.ts                   profile, projects, case studies, timeline
+    ├── index.css                 design tokens, Tailwind layers, textures
+    └── components/
+        ├── Nav.tsx               sticky nav, active section, mobile menu
+        ├── Hero.tsx              illustrated hero
+        ├── About.tsx             story, education, achievements
+        ├── Toolkit.tsx           interactive skill categories
+        ├── Works.tsx             project cards + archive
+        ├── ProjectModal.tsx      expandable case study
+        ├── Journey.tsx           timeline + certifications
+        ├── Contact.tsx           contact links + footer
+        ├── StarField.tsx         theme-aware star background
+        ├── BrushCursor.tsx       custom brush cursor
+        ├── ThemeToggle.tsx
+        ├── Reveal.tsx
+        └── SectionHeading.tsx
 ```
 
 ## Editing content
 
-- **Profile, links, stats** → `PROFILE`, `STATS`, `FACTS` in `src/data.js`
-- **Skills + logo wall** → `TECH` and `SKILL_GROUPS` in `src/data.js`
-- **Projects** → `PROJECTS` in `src/data.js`. Every card needs `title`, `date`, `url`, `description`, `stack`, and either `featured: true` or `featured: false`.
-- **Certifications + education** → `CERTS` and `EDUCATION` in `src/data.js`
-- **Colors and type** → the `:root` block at the top of `src/styles.css`
+- **Profile and links** → `PROFILE` in `src/data.ts`
+- **Stats and facts** → `STATS`, `FACTS`
+- **Skills** → `SKILL_GROUPS` and `TECH_LABELS`
+- **Projects and case studies** → `PROJECTS` in `src/data.ts`. Featured projects use the `caseStudy` object; archive projects can omit it.
+- **Certifications and education** → `CERTS`, `EDUCATION`
+- **Timeline** → `MILESTONES`
+- **Colors and type** → `:root` / `.dark` in `src/index.css`, plus `tailwind.config.js`
 
 ## Theme
 
+Light mode is a warm parchment canvas with ink text:
+
 ```css
---canvas: #08070f;      /* midnight page */
---ink: #120f21;         /* raised surfaces and dark bands */
---cream: #f2efff;       /* moonlit text and light cards */
---accent: #a78bfa;      /* iris violet */
---accent-soft: #67e8f9; /* glacier cyan */
+--paper: #F5EFE5;
+--ink: #211C24;
+--lavender: #A078D9;
+--terracotta: #D77C57;
+--teal: #78C9C4;
 ```
 
-The type pairing is Instrument Serif (display), Manrope (body), and JetBrains Mono (labels). The supporting palette: `#08070F`, `#120F21`, `#1A1630`, `#2B2542`, `#F2EFFF`, `#B8B0D0`, `#6A6185`, `#A78BFA`, `#67E8F9`.
+The theme toggle switches to a dark charcoal palette and persists in `localStorage` under `ayushi-theme`. A theme-aware starfield runs through every section, with brighter stars on the dark bands and soft lavender specks on parchment. System reduced-motion preferences are respected throughout.
 
 ## Projects shown
 
 The site highlights 11 project repositories from [@ayushikashyap1207](https://github.com/ayushikashyap1207): LedgerMind, Nyaya Mitra v2, PresentIQ, Behavioural Anomaly Detection, IntentFlow, Pothole Detector, NYAYA-MITRA, Crop Recommendation, Book Recommendation, EventHub India, and Book Store Management.
 
-Each has a GitHub link, a short description, highlights, metrics where available, and a tech-stack chip row. The archive card links to all 16 public repositories. Profile, portfolio, résumé, and language-practice repos are intentionally excluded from the project grid.
+Each card opens a case study with the problem, approach, architecture, contribution, results, stack, and a GitHub link. The six featured projects have full case-study content; the archive uses the shorter project notes.
 
 ## Certifications
-
-The credentials come from the public LinkedIn profile:
 
 - Data Labeling Job Simulation — Forage, Jul 2026
 - Introduction to Internet of Things — NPTEL, May 2026
@@ -69,14 +96,12 @@ The credentials come from the public LinkedIn profile:
 - Cloud Computing — NPTEL, May 2025
 - Data Structures and Analysis — Apna College, Aug 2023
 
-LinkedIn's own page auth-walls automated requests; these details were collected from the public profile search result. Certificate links are in `CERTS` in `src/data.js`.
-
 ## Assets
 
-- **Portrait:** replace `public/ayushi-portrait.jpg` with a professional headshot when you have one. The circular crop and cool violet duotone are applied in CSS.
-- **Résumé:** replace `public/Ayushi-Kashyap-Resume.pdf`; the nav and hero download links point to it.
-- **Social card:** `public/og.png` is already generated at 1200×630. Regenerate it if the name, role, or headline changes.
-- **Logos:** brand marks come from [Simple Icons](https://simpleicons.org/). Brands without a mark (OpenAI, Groq, ChromaDB, Llama, Tesseract, gTTS) use a monogram tile.
+- **Portrait:** `public/ayushi-portrait.jpg`, warm-toned in CSS.
+- **Résumé:** `public/Ayushi-Kashyap-Resume.pdf`; linked from the nav, hero, and contact.
+- **Social card:** `public/og.png`, regenerated for the parchment design.
+- **Favicon:** `public/favicon.svg`.
 
 ## Build and deploy
 
@@ -85,4 +110,4 @@ npm run build
 npm run preview
 ```
 
-`dist/` is a static bundle that can be deployed to Vercel, Netlify, GitHub Pages, or any static host. The canonical URL and social image currently point to `https://portfolio-omega-dusky-mvlffisqcu.vercel.app/`; update those in `index.html` and `public/robots.txt` / `public/sitemap.xml` if the domain changes.
+`dist/` is a static bundle suitable for Vercel, Netlify, GitHub Pages, or any static host. The canonical URL and social image point to `https://portfolio-omega-dusky-mvlffisqcu.vercel.app/`; update them in `index.html`, `public/robots.txt`, and `public/sitemap.xml` if the domain changes.
