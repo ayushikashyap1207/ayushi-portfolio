@@ -9,7 +9,9 @@ export type GlyphKey =
   | "sprout"
   | "book"
   | "calendar"
-  | "store";
+  | "store"
+  | "heart"
+  | "voice";
 
 export type ArchitectureStep = {
   label: string;
@@ -32,11 +34,13 @@ export type Project = {
   date: string;
   year: string;
   url: string;
+  liveUrl?: string;
   description: string;
   highlights: string[];
   stack: string[];
   metric: string;
   glyph: GlyphKey;
+  cover?: number;
   featured: boolean;
   note?: string;
   caseStudy?: CaseStudy;
@@ -93,8 +97,8 @@ export const NAV_LINKS = [
 ];
 
 export const STATS = [
-  { value: "16", label: "public repositories" },
-  { value: "11", label: "projects in the log" },
+  { value: "18", label: "public repositories" },
+  { value: "12", label: "projects in the log" },
   { value: "08", label: "certifications" },
   { value: "8.7", label: "CGPA / 10" },
 ];
@@ -162,6 +166,11 @@ export const TECH_LABELS: Record<string, string> = {
   mlflow: "MLflow",
   prefect: "Prefect",
   pydantic: "Pydantic",
+  tanstackstart: "TanStack Start",
+  sqlalchemy: "SQLAlchemy",
+  sqlite: "SQLite",
+  turso: "Turso / libSQL",
+  vercel: "Vercel",
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -172,7 +181,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     description:
       "Python is home. Java, TypeScript, SQL, and C are the tools I reach for when the problem changes shape.",
     items: ["python", "java", "javascript", "typescript", "sql", "c"],
-    projects: ["ledgermind", "presentiq", "nyaya-v2", "anomaly"],
+    projects: ["ledgermind", "presentiq", "nyaya-v2", "anomaly", "plusone", "voiceguard"],
     accent: "lavender",
   },
   {
@@ -191,7 +200,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "numpy",
       "opencv",
     ],
-    projects: ["anomaly", "intentflow", "pothole", "crop"],
+    projects: ["anomaly", "intentflow", "crop", "plusone"],
     accent: "terracotta",
   },
   {
@@ -212,7 +221,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "langsmith",
       "whisper",
     ],
-    projects: ["ledgermind", "nyaya-v2", "presentiq", "intentflow"],
+    projects: ["ledgermind", "nyaya-v2", "presentiq", "intentflow", "plusone"],
     accent: "teal",
   },
   {
@@ -232,7 +241,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "vite",
       "pydantic",
     ],
-    projects: ["ledgermind", "presentiq", "intentflow", "eventhub"],
+    projects: ["ledgermind", "presentiq", "intentflow", "eventhub", "plusone", "voiceguard"],
     accent: "lavender",
   },
   {
@@ -256,7 +265,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "supabase",
       "git",
     ],
-    projects: ["ledgermind", "anomaly", "intentflow", "bookstore"],
+    projects: ["ledgermind", "anomaly", "intentflow", "bookstore", "plusone", "voiceguard"],
     accent: "terracotta",
   },
 ];
@@ -290,6 +299,7 @@ export const PROJECTS: Project[] = [
     ],
     metric: "Every answer cited",
     glyph: "sparkles",
+    cover: 0,
     featured: true,
     caseStudy: {
       problem:
@@ -337,6 +347,7 @@ export const PROJECTS: Project[] = [
     stack: ["python", "gradio", "llama", "ollama", "chromadb", "tesseract", "gtts"],
     metric: "4+ languages · ₹0 to run",
     glyph: "scale",
+    cover: 1,
     featured: true,
     caseStudy: {
       problem:
@@ -370,53 +381,58 @@ export const PROJECTS: Project[] = [
     id: "presentiq",
     number: "03",
     title: "PresentIQ",
-    kicker: "RAG presentation coach",
-    date: "JUL 2026",
+    kicker: "Roleplay practice for workplace comms",
+    date: "DEC 2026",
     year: "2026",
     url: "https://github.com/ayushikashyap1207/presentIQ",
+    liveUrl: "https://presentiq-web.onrender.com/",
     description:
-      "Records a talk, extracts eight speech and body-language signals, retrieves coaching research, and returns specific feedback with the sources it used.",
+      "Hold a turn-by-turn roleplay with a tough interviewer, skeptical client, or teammate — then get rubric-scored content feedback with transcript evidence, delivery signals, and a grounded coach.",
     highlights: [
-      "faster-whisper, librosa, and MediaPipe feed eight measurable signals.",
-      "Coaching research is retrieved from ChromaDB with MMR — and shown.",
-      "Highly rated sessions become LoRA training pairs for a future local model.",
+      "Three personas with goals, opening questions, four-turn limits, and rubrics.",
+      "Content judge plus faster-whisper, librosa, and on-device MediaPipe delivery signals in one report.",
+      "Grounded coach chat cites turn, timestamp, and quote — and rejects citations the transcript doesn't support.",
     ],
     stack: [
       "react",
       "typescript",
+      "tanstackstart",
+      "tailwindcss",
+      "python",
       "fastapi",
-      "chromadb",
+      "sqlalchemy",
+      "whisper",
       "mediapipe",
-      "postgresql",
-      "docker",
+      "groq",
     ],
-    metric: "8 signals → 1 action plan",
+    metric: "Rubric + evidence per turn",
     glyph: "presentation",
+    cover: 2,
     featured: true,
     caseStudy: {
       problem:
-        "Presentation feedback is usually vague. “Be more confident” is not a measurable instruction.",
+        "Workplace conversations are hard to rehearse. “Be more confident” is not a usable instruction — and a generic presentation coach doesn't prepare you for a skeptical client or a tough interview.",
       approach: [
-        "Extract eight speech and body-language signals with faster-whisper, librosa, and MediaPipe.",
-        "Retrieve coaching research from ChromaDB with MMR, and show the sources.",
-        "Translate the signals into one specific, actionable plan.",
+        "Run a turn-by-turn roleplay with three personas, each with a goal, a four-turn limit, and a rubric.",
+        "Score delivery — WPM, fillers, pauses, eye contact, posture, head stability — alongside rubric-scored content with transcript evidence.",
+        "Add a grounded coach chat that cites turn index, timestamp, and quote; reject any citation the transcript doesn't support.",
       ],
       architecture: [
-        { label: "Interface", note: "React + TypeScript" },
-        { label: "API", note: "FastAPI" },
-        { label: "Signals", note: "faster-whisper · librosa · MediaPipe" },
-        { label: "Research", note: "ChromaDB + MMR" },
-        { label: "Storage", note: "PostgreSQL" },
+        { label: "Interface", note: "React 19 + TanStack Start" },
+        { label: "API", note: "FastAPI + SQLAlchemy" },
+        { label: "Speech", note: "faster-whisper + librosa" },
+        { label: "Vision", note: "MediaPipe Face + Pose" },
+        { label: "LLM", note: "Groq / OpenAI + rubric fallback" },
       ],
       contribution: [
-        "Built the signal pipeline and feedback contract.",
-        "Designed the retrieved-research layer.",
-        "Set up session storage, reporting, and the rating loop.",
+        "Built the roleplay loop, persona contracts, and session progression.",
+        "Added rubric scoring with verbatim-quote validation and deterministic fallbacks.",
+        "Implemented grounded coach chat, per-user isolation, and session reports.",
       ],
       results: [
-        "Eight measurable signals become one action plan.",
-        "Feedback cites the coaching research behind it.",
-        "High-rated sessions become LoRA training pairs.",
+        "Three personas with rubric-scored content and delivery in one report.",
+        "Invalid LLM citations are rejected; evidence is checked against the transcript.",
+        "Private, account-scoped sessions, reports, and chat history.",
       ],
     },
   },
@@ -448,6 +464,7 @@ export const PROJECTS: Project[] = [
     ],
     metric: "87.3% precision @ top-1%",
     glyph: "shield",
+    cover: 3,
     featured: true,
     caseStudy: {
       problem:
@@ -503,6 +520,7 @@ export const PROJECTS: Project[] = [
     ],
     metric: "8 rehab movements",
     glyph: "activity",
+    cover: 4,
     featured: true,
     caseStudy: {
       problem:
@@ -532,54 +550,112 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    id: "pothole",
+    id: "plusone",
     number: "06",
-    title: "Pothole & Road Damage Detector",
-    kicker: "Computer vision for public roads",
-    date: "MAR 2026",
+    title: "PlusOne",
+    kicker: "Plan-first dating with a safety gate",
+    date: "DEC 2026",
     year: "2026",
-    url: "https://github.com/ayushikashyap1207/pothole-detector",
+    url: "https://github.com/ayushikashyap1207/plusone",
+    liveUrl: "https://plusone-taupe-seven.vercel.app/",
     description:
-      "A GPU-free CV pipeline that finds potholes, cracks, and surface damage in photos or video, grades severity, and exports annotated images plus machine-readable reports.",
+      "Plan-first dating for early-career people in a new city: match over a real plan — pottery, a food walk, a comedy open mic — then pass a server-enforced safety gate before the first date.",
     highlights: [
-      "CLAHE, Canny, Otsu thresholding, and local texture variance — no GPU.",
-      "Grades potholes, cracks, and surface damage by severity.",
-      "Exports annotated images, masks, JSON, and plain-text reports.",
+      "A full two-user loop: plan → request → accept → chat → safety gate → confirmed date → check-in → feedback → admin review.",
+      "Server-enforced gate: both people verified, public venue, guardian added, and mutual confirmation.",
+      "Plan Copilot, the Same Page game, copyable guardian link, and a trust desk for moderation.",
     ],
-    stack: ["python", "opencv", "numpy", "pytest"],
-    metric: "3 damage classes",
-    glyph: "scan",
+    stack: [
+      "nextdotjs",
+      "react",
+      "typescript",
+      "tailwindcss",
+      "turso",
+      "python",
+      "fastapi",
+      "vercel",
+    ],
+    metric: "Safety gate before date one",
+    glyph: "heart",
+    cover: 6,
     featured: true,
     caseStudy: {
       problem:
-        "Road damage is visible everywhere and reported nowhere. The pipeline had to run without a GPU.",
+        "Dating apps optimize for more swiping, not for actually meeting someone. Early-career people new to a city need a low-pressure reason to show up — and a safety net before a first date.",
       approach: [
-        "Preprocess with CLAHE, Canny, Otsu thresholding, and local texture variance.",
-        "Grade potholes, cracks, and surface damage by severity.",
-        "Export annotated images, masks, JSON, and plain-text reports.",
+        "Start with a real plan — a pottery class, food walk, or comedy open mic — and match around shared plans.",
+        "Add Plan Copilot, the Same Page game, requests, chat, guardian links, check-ins, and private post-date feedback.",
+        "Enforce the safety gate in server logic: both verified, public venue, guardian added, and mutual confirmation.",
       ],
       architecture: [
-        { label: "Input", note: "Photo or video" },
-        { label: "Preprocess", note: "CLAHE" },
-        { label: "Detect", note: "Canny · Otsu · texture" },
-        { label: "Grade", note: "Severity rules" },
-        { label: "Output", note: "Masks · JSON · reports" },
+        { label: "Interface", note: "Next.js 15 + React 19" },
+        { label: "Data", note: "Turso / libSQL" },
+        { label: "AI service", note: "FastAPI + BM25 + BGE + RRF" },
+        { label: "Safety", note: "Server-enforced gate + guardian token" },
+        { label: "Deploy", note: "Vercel" },
       ],
       contribution: [
-        "Owned the CV pipeline and severity rules.",
-        "Built the report exports and test suite.",
-        "Kept the whole thing CPU-only.",
+        "Built the two-user demo loop from signup through post-date feedback and admin review.",
+        "Implemented Plan Copilot and the AI planning and safety service.",
+        "Added the safety gate, guardian link, check-ins, and trust desk.",
       ],
       results: [
-        "Three damage classes.",
-        "No GPU required.",
-        "Machine-readable and human-readable outputs.",
+        "A clean seeded demo with Aarav, Meera, and an admin account.",
+        "Safety gate enforced in server logic, not only in the UI.",
+        "Plan Copilot falls back safely when no LLM key is configured.",
+      ],
+    },
+  },
+  {
+    id: "voiceguard",
+    number: "07",
+    title: "VoiceGuard",
+    kicker: "AI voice-agent safety auditor",
+    date: "DEC 2026",
+    year: "2026",
+    url: "https://github.com/ayushikashyap1207/yubi-challenge-p4",
+    description:
+      "Built for Yubi's Engineering Campus Challenge, VoiceGuard audits autonomous voice-agent call logs against policy-as-code and emits PASS, VIOLATION, or UNCERTAIN verdicts with an append-only, hash-chained ledger.",
+    highlights: [
+      "Eight policies across temporal rules, cross-call windows, and content — each with a hash-versioned policy pack.",
+      "Deterministic tier-1 rules and temporal FSMs on every call, plus a transparent lexicon baseline for tier-2 content.",
+      "Idempotent SQLite verdicts, replay/conflict handling, Wilson confidence intervals, and a static HTML report.",
+    ],
+    stack: ["python", "pydantic", "sqlite", "docker", "pytest"],
+    metric: "1,000 calls audited in ~6s",
+    glyph: "voice",
+    cover: 7,
+    featured: true,
+    caseStudy: {
+      problem:
+        "Autonomous voice agents can make the wrong promise, skip a disclosure, ignore a do-not-call request, or ask for account details before verification — at a scale no human team can review by hand.",
+      approach: [
+        "Treat policies as code and compile them into a hash-versioned pack.",
+        "Run deterministic rules, temporal FSMs, and cross-call windows on every call; add a transparent content-lexicon baseline.",
+        "Persist idempotent verdicts in SQLite, chain them in an append-only audit ledger, and report with Wilson confidence intervals.",
+      ],
+      architecture: [
+        { label: "Input", note: "JSONL call records" },
+        { label: "Policies", note: "YAML → hash-versioned pack" },
+        { label: "Checks", note: "Temporal + cross-call + content" },
+        { label: "Store", note: "SQLite + hash chain" },
+        { label: "Output", note: "HTML report + metrics" },
+      ],
+      contribution: [
+        "Built the policy compiler, normalizer, and rule/monitor pipeline.",
+        "Added idempotency, replay/conflict handling, and the append-only audit hash chain.",
+        "Wrote the synthetic call generator, statistical report, and tests.",
+      ],
+      results: [
+        "1,000-call demo completes end-to-end in about 6 seconds with Docker.",
+        "Eight policies across temporal, cross-call, and content checks.",
+        "Every verdict records its policy hash; the audit chain can be verified.",
       ],
     },
   },
   {
     id: "nyaya-v1",
-    number: "07",
+    number: "08",
     title: "NYAYA-MITRA",
     kicker: "The original legal-tech build",
     date: "FEB 2026",
@@ -599,12 +675,13 @@ export const PROJECTS: Project[] = [
     ],
     metric: "5 stars on GitHub",
     glyph: "file",
+    cover: 0,
     featured: false,
     note: "5 stars on GitHub",
   },
   {
     id: "crop",
-    number: "08",
+    number: "09",
     title: "Crop Recommendation System",
     kicker: "Full-stack agriculture ML",
     date: "MAR 2025",
@@ -624,12 +701,13 @@ export const PROJECTS: Project[] = [
     ],
     metric: "90%+ accuracy",
     glyph: "sprout",
+    cover: 1,
     featured: false,
     note: "Team of six · 90%+ accuracy",
   },
   {
     id: "bookrec",
-    number: "09",
+    number: "10",
     title: "Book Recommendation System",
     kicker: "Collaborative filtering",
     date: "FEB 2025",
@@ -641,11 +719,12 @@ export const PROJECTS: Project[] = [
     stack: ["python", "flask", "pandas", "numpy"],
     metric: "Item-to-item similarity",
     glyph: "book",
+    cover: 2,
     featured: false,
   },
   {
     id: "eventhub",
-    number: "10",
+    number: "11",
     title: "EventHub India",
     kicker: "Responsive event discovery",
     date: "APR 2025",
@@ -657,12 +736,13 @@ export const PROJECTS: Project[] = [
     stack: ["html5", "css", "javascript"],
     metric: "FES-NECT",
     glyph: "calendar",
+    cover: 3,
     featured: false,
     note: "FES-NECT",
   },
   {
     id: "bookstore",
-    number: "11",
+    number: "12",
     title: "Book Store Management",
     kicker: "Inventory & ordering",
     date: "JAN 2024",
@@ -674,6 +754,7 @@ export const PROJECTS: Project[] = [
     stack: ["python", "mysql"],
     metric: "Accounts · inventory · orders",
     glyph: "store",
+    cover: 4,
     featured: false,
   },
 ];
@@ -756,9 +837,9 @@ export const MILESTONES: Milestone[] = [
   },
   {
     year: "2026",
-    title: "Six systems, one build log",
-    org: "LedgerMind · Nyaya Mitra · PresentIQ · Anomaly · IntentFlow · Pothole",
-    body: "A year of shipping grounded LLM systems, computer vision, and streaming ML — plus four new certifications in ML, IoT, computer vision, and data labeling.",
+    title: "Seven systems, one build log",
+    org: "LedgerMind · Nyaya Mitra · PresentIQ · PlusOne · VoiceGuard · Anomaly · IntentFlow",
+    body: "A year of shipping grounded LLM systems, plan-first dating with a safety gate, voice-agent safety audits, computer vision, and streaming ML — plus new certifications in ML, IoT, computer vision, and data labeling.",
     tags: ["RAG", "computer vision", "streaming ML"],
     accent: "terracotta",
   },

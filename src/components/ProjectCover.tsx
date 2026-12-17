@@ -241,6 +241,91 @@ function CoverArt({ variant }: { variant: number }) {
           <circle cx="300" cy="170" r="5" fill="#6B7280" />
         </g>
       );
+    case 6:
+      return (
+        <g>
+          <path
+            d="M72 252C142 184 208 258 276 192s128-84 252-38"
+            stroke="#B53D08"
+            strokeOpacity="0.4"
+            strokeWidth="2.2"
+            strokeDasharray="4 8"
+          />
+          <circle cx="92" cy="236" r="28" fill="#E4580B" fillOpacity="0.12" stroke="#111111" strokeOpacity="0.18" />
+          <circle cx="92" cy="224" r="8" fill="#E4580B" fillOpacity="0.6" />
+          <path d="M74 250c4-12 32-12 36 0" stroke="#111111" strokeOpacity="0.25" strokeWidth="2" />
+          <circle cx="520" cy="138" r="28" fill="#6B7280" fillOpacity="0.12" stroke="#111111" strokeOpacity="0.18" />
+          <circle cx="520" cy="126" r="8" fill="#6B7280" fillOpacity="0.55" />
+          <path d="M502 152c4-12 32-12 36 0" stroke="#111111" strokeOpacity="0.25" strokeWidth="2" />
+
+          <g transform="translate(206 68) rotate(-5)">
+            <rect width="188" height="136" rx="14" fill="#F2F0ED" fillOpacity="0.6" stroke="#111111" strokeOpacity="0.2" />
+            <rect x="18" y="20" width="76" height="7" rx="3.5" fill="#111111" fillOpacity="0.16" />
+            <rect x="18" y="40" width="132" height="5" rx="2.5" fill="#111111" fillOpacity="0.1" />
+            <line x1="18" y1="66" x2="170" y2="66" stroke="#111111" strokeOpacity="0.12" strokeDasharray="3 6" />
+            <circle cx="28" cy="96" r="8" fill="none" stroke="#E4580B" strokeWidth="2" />
+            <circle cx="54" cy="96" r="8" fill="none" stroke="#E4580B" strokeWidth="2" />
+            <rect x="18" y="116" width="64" height="5" rx="2.5" fill="#E4580B" fillOpacity="0.4" />
+            <circle cx="162" cy="96" r="5" fill="#6B7280" />
+          </g>
+
+          <g transform="translate(412 182)">
+            <path d="M42 0l38 15v34c0 26-17 45-38 55-21-10-38-29-38-55V15z" fill="#E4580B" fillOpacity="0.1" stroke="#B53D08" strokeWidth="2" />
+            <path d="M27 43l11 11 19-23" fill="none" stroke="#E4580B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+
+          <g stroke="#6B7280" strokeOpacity="0.5">
+            <path d="M80 90h38M80 104h24" />
+            <circle cx="240" cy="262" r="4" fill="#6B7280" />
+          </g>
+        </g>
+      );
+    case 7:
+      return (
+        <g>
+          {Array.from({ length: 25 }).map((_, index) => {
+            const height = 14 + Math.abs(Math.sin(index * 1.45)) * 74;
+            return (
+              <rect
+                key={index}
+                x={58 + index * 9}
+                y={190 - height / 2}
+                width="4"
+                height={height}
+                rx="2"
+                fill={index % 6 === 0 ? "#E4580B" : "#B53D08"}
+                fillOpacity={index % 6 === 0 ? 0.7 : 0.35}
+              />
+            );
+          })}
+          <g stroke="#111111" strokeOpacity="0.15">
+            <line x1="52" y1="190" x2="292" y2="190" />
+            {[60, 100, 140, 180, 220, 260].map((x) => (
+              <line key={x} x1={x} y1="180" x2={x} y2="200" />
+            ))}
+          </g>
+          <g>
+            <circle cx="112" cy="88" r="4" fill="#6B7280" />
+            <circle cx="176" cy="110" r="4" fill="#E4580B" fillOpacity="0.7" />
+            <circle cx="242" cy="78" r="4" fill="#E4580B" fillOpacity="0.7" />
+            <path d="M112 92v30M176 114v20M242 82v24" stroke="#111111" strokeOpacity="0.18" />
+          </g>
+          <g transform="translate(364 70)">
+            <path d="M72 0l60 23v52c0 45-29 78-60 95-31-17-60-50-60-95V23z" fill="#E4580B" fillOpacity="0.08" stroke="#111111" strokeOpacity="0.22" strokeWidth="2" />
+            <path d="M44 76l20 20 38-46" fill="none" stroke="#E4580B" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="72" cy="38" r="5" fill="#6B7280" />
+          </g>
+          <g stroke="#B53D08" strokeOpacity="0.45">
+            <rect x="344" y="268" width="22" height="22" rx="5" fill="#E4580B" fillOpacity="0.12" />
+            <path d="M366 279h18" />
+            <rect x="384" y="268" width="22" height="22" rx="5" fill="#E4580B" fillOpacity="0.12" />
+            <path d="M406 279h18" />
+            <rect x="424" y="268" width="22" height="22" rx="5" fill="#E4580B" fillOpacity="0.12" />
+            <path d="M446 279h18" />
+            <rect x="464" y="268" width="22" height="22" rx="5" fill="#E4580B" fillOpacity="0.12" />
+          </g>
+        </g>
+      );
     default:
       return (
         <g>
@@ -254,7 +339,7 @@ function CoverArt({ variant }: { variant: number }) {
 }
 
 export default function ProjectCover({ project }: { project: Project }) {
-  const variant = (Number(project.number) - 1) % 6;
+  const variant = (project.cover ?? Number(project.number) - 1) % 8;
 
   return (
     <div className="relative h-[230px] overflow-hidden rounded-t-[22px] bg-[#E5E2DD]">

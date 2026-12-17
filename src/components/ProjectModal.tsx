@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Github, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { TECH_LABELS } from "../data";
 import type { Project } from "../data";
@@ -30,6 +30,40 @@ function StudyBlock({
         </span>
       </h3>
       <div className="mt-3">{children}</div>
+    </div>
+  );
+}
+
+function ProjectLinks({
+  project,
+  className = "",
+}: {
+  project: Project;
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
+      {project.liveUrl ? (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open ${project.title} live site`}
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#E4580B] px-4 py-2 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#B53D08]"
+        >
+          <ExternalLink size={14} aria-hidden="true" /> Open live site
+        </a>
+      ) : null}
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open ${project.title} on GitHub`}
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/20 px-4 py-2 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-[#111111]/80 transition hover:border-[#111111] hover:text-[#111111]"
+      >
+        <Github size={14} aria-hidden="true" /> View repository
+        <ArrowUpRight size={13} aria-hidden="true" />
+      </a>
     </div>
   );
 }
@@ -238,15 +272,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       ))}
                     </div>
 
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-6 inline-flex items-center gap-1.5 border-b border-[#111111]/30 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#111111] transition hover:text-[#E4580B]"
-                    >
-                      <Github size={14} /> View repository
-                      <ArrowUpRight size={13} />
-                    </a>
+                    <ProjectLinks project={project} className="mt-6" />
                   </aside>
                 </div>
               ) : (
@@ -287,15 +313,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     <p className="hand text-[1.4rem] leading-tight text-[#111111]/60">
                       {project.note ?? "A smaller build from the log."}
                     </p>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-5 inline-flex items-center gap-1.5 border-b border-[#111111]/30 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#111111] transition hover:text-[#E4580B]"
-                    >
-                      <Github size={14} /> View repository
-                      <ArrowUpRight size={13} />
-                    </a>
+                    <ProjectLinks project={project} className="mt-5" />
                   </aside>
                 </div>
               )}

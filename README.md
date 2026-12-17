@@ -82,9 +82,9 @@ The theme toggle switches to a black palette and persists in `localStorage` unde
 
 ## Projects shown
 
-The site highlights 11 project repositories from [@ayushikashyap1207](https://github.com/ayushikashyap1207): LedgerMind, Nyaya Mitra v2, PresentIQ, Behavioural Anomaly Detection, IntentFlow, Pothole Detector, NYAYA-MITRA, Crop Recommendation, Book Recommendation, EventHub India, and Book Store Management.
+The site highlights 12 project repositories from [@ayushikashyap1207](https://github.com/ayushikashyap1207): PlusOne, VoiceGuard, PresentIQ, LedgerMind, Nyaya Mitra v2, Behavioural Anomaly Detection, IntentFlow, NYAYA-MITRA, Crop Recommendation, Book Recommendation, EventHub India, and Book Store Management.
 
-Each card opens a case study with the problem, approach, architecture, contribution, results, stack, and a GitHub link. The six featured projects have full case-study content; the archive uses the shorter project notes.
+Each card opens a case study with the problem, approach, architecture, contribution, results, stack, and GitHub link. The seven featured projects have full case-study content and direct Open links in the card footer; PlusOne and PresentIQ link to their live sites, while VoiceGuard links to its GitHub repository. The archive uses the shorter project notes.
 
 ## Certifications
 

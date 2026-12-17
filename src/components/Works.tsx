@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import { PROJECTS } from "../data";
 import type { Project } from "../data";
 import ProjectCover from "./ProjectCover";
@@ -28,7 +28,7 @@ export default function Works({ onOpenProject }: WorksProps) {
             label="Selected works"
             title={
               <>
-                Six systems,
+                Seven systems,
                 <br />
                 <em>shipped end to end.</em>
               </>
@@ -41,43 +41,73 @@ export default function Works({ onOpenProject }: WorksProps) {
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-16">
           {featured.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.04}>
-              <button
-                type="button"
-                onClick={() => onOpenProject(project)}
-                className="group flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-[#111111]/10 bg-[#F2F0ED] text-left text-[#111111] shadow-paper transition duration-300 hover:-translate-y-1 hover:shadow-lift"
-                aria-label={`Read the ${project.title} case study`}
-              >
-                <ProjectCover project={project} />
+            <Reveal key={project.id} delay={index * 0.04} className="h-full">
+              <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#111111]/10 bg-[#F2F0ED] text-[#111111] shadow-paper transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <button
+                  type="button"
+                  onClick={() => onOpenProject(project)}
+                  className="flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E4580B]"
+                  aria-label={`Read the ${project.title} case study`}
+                >
+                  <ProjectCover project={project} />
 
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#111111]/50">
-                    <span>{project.year}</span>
-                    <span className="h-1 w-1 rounded-full bg-[#B53D08]" />
-                    <span>{project.kicker}</span>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-[#111111]/50">
+                      <span>{project.year}</span>
+                      <span className="h-1 w-1 rounded-full bg-[#B53D08]" />
+                      <span>{project.kicker}</span>
+                    </div>
+
+                    <h3 className="mt-3 font-serif text-[1.9rem] leading-[1.02] text-[#111111] sm:text-[2.15rem]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 line-clamp-2 max-w-[46ch] text-[0.84rem] leading-[1.65] text-[#111111]/65">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+                      <span className="rounded-full bg-[#6B7280]/25 px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#111111]">
+                        {project.metric}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#111111]/65 transition group-hover:text-[#E4580B]">
+                        Read case study
+                        <ArrowUpRight
+                          size={14}
+                          className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
+                      </span>
+                    </div>
                   </div>
+                </button>
 
-                  <h3 className="mt-3 font-serif text-[1.9rem] leading-[1.02] text-[#111111] sm:text-[2.15rem]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-3 line-clamp-2 max-w-[46ch] text-[0.84rem] leading-[1.65] text-[#111111]/65">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                    <span className="rounded-full bg-[#6B7280]/25 px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#111111]">
-                      {project.metric}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#111111]/65 transition group-hover:text-[#E4580B]">
-                      Read case study
-                      <ArrowUpRight
-                        size={14}
-                        className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#111111]/10 px-5 py-3 sm:px-6">
+                  <span className="text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-[#111111]/40">
+                    Open
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open ${project.title} live site`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/10 bg-[#E5E2DD]/70 px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#111111]/70 transition hover:border-[#B53D08]/40 hover:bg-[#E4580B] hover:text-white"
+                      >
+                        <ExternalLink size={12} aria-hidden="true" /> Live site
+                      </a>
+                    ) : null}
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open ${project.title} on GitHub`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#111111]/10 bg-[#E5E2DD]/70 px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#111111]/70 transition hover:border-[#B53D08]/40 hover:bg-[#E4580B] hover:text-white"
+                    >
+                      <Github size={12} aria-hidden="true" /> GitHub
+                    </a>
                   </div>
                 </div>
-              </button>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -98,7 +128,7 @@ export default function Works({ onOpenProject }: WorksProps) {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-4 py-2 text-[0.7rem] font-semibold text-cream/70 transition hover:border-teal hover:text-teal"
             >
-              <Github size={14} /> All 16 repositories
+              <Github size={14} /> All 18 repositories
             </a>
           </div>
 
@@ -138,7 +168,7 @@ export default function Works({ onOpenProject }: WorksProps) {
                   The full archive
                 </span>
                 <h4 className="mt-1.5 font-serif text-[1.25rem] leading-tight text-cream transition group-hover:text-teal">
-                  All 16 repositories
+                  All 18 repositories
                 </h4>
                 <p className="mt-1 text-[0.7rem] text-cream/50">
                   Coursework, experiments, and works in progress.

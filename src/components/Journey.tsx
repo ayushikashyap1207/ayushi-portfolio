@@ -35,7 +35,7 @@ export default function Journey() {
           <Reveal>
             <ol className="relative border-l border-line/70 pl-6 sm:pl-8">
               {MILESTONES.map((milestone) => (
-                <li key={milestone.year} className="relative pb-9 last:pb-0">
+                <li key={`${milestone.year}-${milestone.title}`} className="relative pb-9 last:pb-0">
                   <span
                     className={`absolute -left-[31px] top-2 h-3 w-3 rounded-full border-2 border-paper sm:-left-[39px] ${
                       accentStyles[milestone.accent]
